@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { Text } from "@/components/Text";
-import { certifications, leadership } from "@/content";
+import { awards, leadership } from "@/content";
 
 export function Leadership() {
   return (
@@ -25,9 +25,9 @@ export function Leadership() {
           </li>
         ))}
       </ul>
-      <h3 className="label mt-14 mb-4">Certifications &amp; awards</h3>
+      <h3 className="label mt-14 mb-4">Awards</h3>
       <ul className="divide-y divide-rule border-y border-rule">
-        {certifications.map((c) => (
+        {awards.map((c) => (
           <li key={c} className="py-3">
             {c}
           </li>

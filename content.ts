@@ -439,10 +439,220 @@ export const leadership: Role[] = [
   },
 ];
 
-export const certifications = [
-  "Microsoft AZ-900 (Azure Fundamentals)",
+export const awards = [
   "Winner, IBM National Hackathon",
   "Aspire Institute Seed Fund, Round 2 grantee",
+];
+
+/* ------------------------------------------------------------------ */
+/* Certifications                                                      */
+/* ------------------------------------------------------------------ */
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  issued: string;
+  expires?: string;
+  credentialId?: string;
+  /** Verification link; "TODO:" values are hidden on the page. */
+  href: string;
+};
+
+const TODO_LINK = "TODO: credential link";
+
+/** Shown as cards, strongest first. */
+export const featuredCertifications: Certification[] = [
+  {
+    name: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
+    issuer: "Oracle",
+    issued: "Sep 2025",
+    expires: "Sep 2027",
+    credentialId: "FC0F6FA1C1492AB50BC41D2112AD5EAC7C334D6555EE5811CE8793B04FB760DC",
+    href: TODO_LINK,
+  },
+  {
+    name: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    issuer: "Oracle",
+    issued: "Sep 2025",
+    expires: "Sep 2027",
+    credentialId: "7CFBCAA067D5CE2C8C25DD83277F53D1C18A3E7ADBA5F5F88D1E0A3B4C70FAA1",
+    href: TODO_LINK,
+  },
+  {
+    name: "Fundamentals of Deep Learning",
+    issuer: "NVIDIA",
+    issued: "Jul 2025",
+    credentialId: "Ay_4bmePSB2d13a1RjNSZg",
+    href: TODO_LINK,
+  },
+  {
+    name: "Generative AI for Software Developers Specialization",
+    issuer: "IBM",
+    issued: "Sep 2026",
+    credentialId: "OOFN59S9DVY0",
+    href: TODO_LINK,
+  },
+  {
+    name: "Neo4j Certified Professional",
+    issuer: "Neo4j",
+    issued: "Jun 2025",
+    credentialId: "2de7fd3a-a896-4a20-99ce-331d0f80c9df",
+    href: TODO_LINK,
+  },
+  {
+    name: "Machine Learning I",
+    issuer: "Columbia+",
+    issued: "Aug 2025",
+    credentialId: "157708146",
+    href: TODO_LINK,
+  },
+  {
+    name: "Prompt Engineering Specialization",
+    issuer: "Vanderbilt University",
+    issued: "Feb 2026",
+    credentialId: "WIDYSRBO3UCU",
+    href: TODO_LINK,
+  },
+  {
+    name: "Azure Fundamentals (AZ-900)",
+    issuer: "Microsoft",
+    issued: "Jul 2026",
+    href: TODO_LINK,
+  },
+];
+
+/** Shown in a collapsible list, newest first. */
+export const moreCertifications: Certification[] = [
+  {
+    name: "Networking Academy Learn-A-Thon 2025",
+    issuer: "Cisco",
+    issued: "Jul 2026",
+    href: TODO_LINK,
+  },
+  {
+    name: "Aspire Leader Program 2025",
+    issuer: "Aspire Institute",
+    issued: "Dec 2025",
+    href: TODO_LINK,
+  },
+  {
+    name: "McKinsey.org Forward Program",
+    issuer: "McKinsey & Company",
+    issued: "Dec 2025",
+    href: TODO_LINK,
+  },
+  {
+    name: "Java Fundamentals",
+    issuer: "Chandigarh University",
+    issued: "Nov 2025",
+    credentialId: "d2168d897294462abb3f9953876e9497",
+    href: TODO_LINK,
+  },
+  {
+    name: "PBEL Equivalent to Virtual Internship, AI",
+    issuer: "IBMMooc",
+    issued: "Jul 2025",
+    credentialId: "159cfb9c36494886bec01978a348551b",
+    href: TODO_LINK,
+  },
+  {
+    name: "Deloitte Australia Data Analytics Job Simulation",
+    issuer: "Forage",
+    issued: "Jun 2025",
+    credentialId: "tJXLQBnBEjaTDYxPs",
+    href: TODO_LINK,
+  },
+  {
+    name: "Exploratory Data Analysis for Machine Learning",
+    issuer: "IBM",
+    issued: "May 2025",
+    credentialId: "EPAMFUBA8JRP",
+    href: TODO_LINK,
+  },
+  {
+    name: "Getting Started with Git and GitHub",
+    issuer: "IBM",
+    issued: "Apr 2025",
+    credentialId: "13GOHK7PZR8V",
+    href: TODO_LINK,
+  },
+  {
+    name: "Software Foundation Course (C)",
+    issuer: "Chandigarh University",
+    issued: "Apr 2025",
+    credentialId: "b29f67fa445746c18271cd1ccdc4a7f9",
+    href: TODO_LINK,
+  },
+  {
+    name: "Neo4j Fundamentals",
+    issuer: "Neo4j",
+    issued: "Apr 2025",
+    credentialId: "20a56200-c9ed-4a6e-8653-33486124ed5b",
+    href: TODO_LINK,
+  },
+  {
+    name: "Excel Basics for Data Analysis",
+    issuer: "IBM",
+    issued: "Mar 2025",
+    credentialId: "JIBLLKA6R2NX",
+    href: TODO_LINK,
+  },
+  {
+    name: "Simple Linear Regression for the Absolute Beginner",
+    issuer: "Coursera",
+    issued: "Mar 2025",
+    credentialId: "TSQUNF5XLCSC",
+    href: TODO_LINK,
+  },
+  {
+    name: "People and Soft Skills for Professional and Personal Success Specialization",
+    issuer: "IBM",
+    issued: "Mar 2025",
+    credentialId: "2L5TSWM7LUQL",
+    href: TODO_LINK,
+  },
+  {
+    name: "Introduction to HTML, CSS, & JavaScript",
+    issuer: "IBM",
+    issued: "Feb 2025",
+    credentialId: "UUW1D84K23YQ",
+    href: TODO_LINK,
+  },
+  {
+    name: "Foundations of AI and Machine Learning",
+    issuer: "Microsoft",
+    issued: "Feb 2025",
+    credentialId: "WOGJRL36CL0Q",
+    href: TODO_LINK,
+  },
+  {
+    name: "Introduction to Data Analytics",
+    issuer: "IBM",
+    issued: "Jan 2025",
+    credentialId: "QAA5OF0NCNCM",
+    href: TODO_LINK,
+  },
+  {
+    name: "Data Analytics",
+    issuer: "Teachnook",
+    issued: "Dec 2024",
+    credentialId: "TNCCDA-241012",
+    href: TODO_LINK,
+  },
+  {
+    name: "Introduction to Front-End Development",
+    issuer: "Meta",
+    issued: "Dec 2024",
+    credentialId: "LBM9536WBHYW",
+    href: TODO_LINK,
+  },
+  {
+    name: "AWS APAC Solutions Architecture Job Simulation",
+    issuer: "Forage",
+    issued: "Dec 2024",
+    credentialId: "74batTQpjYDHvaTXE",
+    href: TODO_LINK,
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -523,6 +733,7 @@ export const sections = [
   { id: "research", title: "Research & Publications", tone: "clay" },
   { id: "competitive-programming", title: "Competitive Programming", tone: "sage" },
   { id: "leadership", title: "Leadership & Community", tone: "plum" },
+  { id: "certifications", title: "Certifications", tone: "mist" },
   { id: "timeline", title: "Timeline", tone: "paper" },
   { id: "notes", title: "Notes", tone: "paper" },
   { id: "contact", title: "Contact", tone: "ink" },

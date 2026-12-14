@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Certifications } from "@/components/Certifications";
 import { CompetitiveProgramming } from "@/components/CompetitiveProgramming";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
@@ -20,6 +21,7 @@ const body: Record<SectionId, ReactNode> = {
   research: <Research />,
   "competitive-programming": <CompetitiveProgramming />,
   leadership: <Leadership />,
+  certifications: <Certifications />,
   timeline: <Timeline />,
   notes: <Notes />,
   contact: <Contact />,
