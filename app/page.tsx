@@ -31,7 +31,13 @@ export default function Home() {
       <Hero />
 
       {visibleSections.map((section, i) => (
-        <Section key={section.id} id={section.id} index={i + 1} title={section.title}>
+        <Section
+          key={section.id}
+          id={section.id}
+          index={i + 1}
+          title={section.title}
+          tone={section.tone}
+        >
           {body[section.id]}
         </Section>
       ))}

@@ -10,7 +10,7 @@ export function FlowDiagram({ figure, caption, steps }: FlowDiagramProps) {
 
   return (
     <figure className="my-8">
-      <ol className="flex flex-wrap items-center gap-y-3 rounded-sm border border-rule bg-paper-deep/60 p-5">
+      <ol className="flex flex-wrap items-center gap-y-3 rounded-sm border border-rule bg-ink/[0.03] p-5">
         {steps.map((step, i) => (
           <li key={step} className="flex items-center">
             {i > 0 && (

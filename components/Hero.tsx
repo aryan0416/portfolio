@@ -17,7 +17,12 @@ export function Hero() {
   ].filter(Boolean);
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="pb-section pt-20 sm:pt-28">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      data-tone="paper"
+      className="pb-section pt-20 sm:pt-28 lg:pt-36"
+    >
       <p className="label mb-6">
         {site.location} · {site.university}
       </p>
@@ -28,21 +33,24 @@ export function Hero() {
 
       <p className="mt-5 font-mono text-sm text-muted">{site.role}</p>
 
-      <p className="mt-10 max-w-[34ch] font-serif text-2xl leading-snug italic sm:text-3xl">
-        {site.tagline}
-      </p>
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-20">
+        <p className="max-w-[30ch] font-serif text-2xl leading-snug italic sm:text-4xl">
+          {site.tagline}
+        </p>
 
-      <p className="mt-10 max-w-xl text-muted">{facts.join(" · ")}</p>
-
-      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm" aria-label="Links">
-        {heroLinks
-          .filter((l) => !isTodo(l.href))
-          .map((l) => (
-            <li key={l.label}>
-              <TextLink href={l.href}>{l.label}</TextLink>
-            </li>
-          ))}
-      </ul>
+        <div className="border-t border-rule pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+          <p className="text-muted">{facts.join(" · ")}</p>
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm" aria-label="Links">
+            {heroLinks
+              .filter((l) => !isTodo(l.href))
+              .map((l) => (
+                <li key={l.label}>
+                  <TextLink href={l.href}>{l.label}</TextLink>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

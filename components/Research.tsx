@@ -10,7 +10,7 @@ export function Research() {
           <span className="label pt-1.5" aria-hidden="true">
             [{i + 1}]
           </span>
-          <article>
+          <article className="max-w-[68ch]">
             <h3 className="font-serif text-2xl leading-snug">{pub.title}</h3>
             <p className="mt-1 font-mono text-sm text-muted">
               {pub.venue} · <Text value={pub.status} />

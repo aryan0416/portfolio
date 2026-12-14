@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollTone } from "@/components/ScrollTone";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import { site } from "@/content";
@@ -35,13 +36,15 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: site.name }],
   creator: site.name,
-  // TODO: add `metadataBase: new URL("https://your-domain")` once the site has its live URL.
+  metadataBase: new URL(site.url),
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
     type: "website",
     locale: "en_IN",
     siteName: site.name,
+    url: site.url,
   },
   twitter: { card: "summary", title, description },
 };
@@ -52,11 +55,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      data-tone="paper"
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+    >
       <body className="flex min-h-screen flex-col">
+        <div className="scroll-progress" aria-hidden="true" />
+        <ScrollTone />
         <SkipLink />
         <SiteHeader />
-        <main id="top" className="mx-auto w-full max-w-column flex-1 px-gutter">
+        <main id="top" className="mx-auto w-full max-w-page flex-1 px-gutter">
           {children}
         </main>
         <SiteFooter />

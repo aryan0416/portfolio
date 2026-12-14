@@ -3,7 +3,7 @@ import { nav, site } from "@/content";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-column items-center justify-between gap-6 px-gutter py-4">
+      <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-gutter py-4">
         <a
           href="#top"
           className="whitespace-nowrap font-serif text-xl leading-none hover:text-accent"

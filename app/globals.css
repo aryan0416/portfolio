@@ -8,7 +8,6 @@
 @theme {
   /* Colour */
   --color-paper: #f1efeb; /* page background */
-  --color-paper-deep: #e8e5df; /* subtle fills, code blocks */
   --color-ink: #1a1a1a; /* body text */
   --color-muted: #5c5852; /* secondary text, captions */
   --color-rule: #d6d2ca; /* 1px section rules */
@@ -23,18 +22,61 @@
   --text-label: 0.75rem; /* mono labels, dates, captions */
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.08em;
-  --text-display: clamp(2.75rem, 6vw + 1rem, 4.5rem); /* hero name */
-  --text-display--line-height: 1.02;
+  --text-display: clamp(3rem, 8vw + 1rem, 8rem); /* hero name */
+  --text-display--line-height: 0.95;
   --text-heading: clamp(1.875rem, 2.5vw + 1rem, 2.5rem); /* section titles */
   --text-heading--line-height: 1.1;
 
   /* Layout */
-  --container-column: 45rem; /* 720px reading column */
+  --container-page: 76rem; /* 1216px page grid: margin labels + content */
+  --container-column: 45rem; /* 720px reading measure for running text */
   --spacing-gutter: 1.5rem; /* side padding on small screens */
   --spacing-section: 6rem; /* vertical rhythm between sections */
 }
 
+/*
+ * Scroll tones. components/ScrollTone.tsx sets html[data-tone] to the tone of
+ * the section in the middle of the screen; colours ease between tones.
+ * Every pair below meets WCAG AA (4.5:1) for text.
+ */
+html[data-tone="clay"] {
+  --color-paper: #efe7de;
+  --color-rule: #d9cbbd;
+  --color-accent: #9a3b1f; /* rust */
+}
+html[data-tone="sage"] {
+  --color-paper: #e6ebe2;
+  --color-rule: #c9d1c3;
+  --color-accent: #35552f; /* moss */
+}
+html[data-tone="plum"] {
+  --color-paper: #ece6ea;
+  --color-rule: #d4c9d0;
+  --color-accent: #5b3a5e; /* plum */
+}
+html[data-tone="mist"] {
+  --color-paper: #e4e9ee;
+  --color-rule: #c8d0d8;
+  --color-accent: #1f3a5f; /* ink-blue */
+}
+html[data-tone="ink"] {
+  --color-paper: #161616;
+  --color-ink: #f1efeb;
+  --color-muted: #a9a49c;
+  --color-rule: #3a3834;
+  --color-accent: #e8a66e; /* warm amber on dark */
+}
+
 @layer base {
+  /* Let colours ease when the tone changes (utility transitions still win). */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-duration: 700ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem; /* anchor targets clear the sticky nav */
@@ -68,10 +110,31 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+    .scroll-progress {
+      display: none !important;
+    }
   }
 }
 
 @layer components {
+  /* Thin accent bar across the top that fills as you scroll (CSS scroll timeline, no JS). */
+  .scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 2px;
+      background: var(--color-accent);
+      transform-origin: 0 50%;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
   /* Small-caps style mono label: "01 — Selected Projects" */
   .label {
     @apply font-mono text-label uppercase text-muted;
@@ -80,5 +143,14 @@
   /* Text link with a thin underline that strengthens on hover */
   .link {
     @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent;
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

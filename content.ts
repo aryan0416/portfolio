@@ -67,7 +67,7 @@ export const site = {
   email: "aryandahiya0416@gmail.com",
   resume: "TODO: resume PDF (put it in /public and use the path, e.g. /resume.pdf)",
   photo: "TODO: photo (optional)",
-  url: "TODO: live site URL",
+  url: "https://aryan-dahiya.netlify.app",
   builtYear: "2026",
 } as const;
 
@@ -369,13 +369,19 @@ export const nav: Link[] = [
   { label: "Contact", href: "#contact" },
 ];
 
+/**
+ * Colour tone per section. As a section reaches the middle of the screen,
+ * the page background and accent ease to its tone (defined in app/globals.css).
+ */
+export type Tone = "paper" | "clay" | "sage" | "plum" | "mist" | "ink";
+
 /** Numbered sections, in page order. The hero (#about) sits above these. */
 export const sections = [
-  { id: "projects", title: "Selected Projects" },
-  { id: "research", title: "Research & Publications" },
-  { id: "competitive-programming", title: "Competitive Programming" },
-  { id: "leadership", title: "Leadership & Community" },
-  { id: "timeline", title: "Timeline" },
-  { id: "notes", title: "Notes" },
-  { id: "contact", title: "Contact" },
-] as const;
+  { id: "projects", title: "Selected Projects", tone: "paper" },
+  { id: "research", title: "Research & Publications", tone: "clay" },
+  { id: "competitive-programming", title: "Competitive Programming", tone: "sage" },
+  { id: "leadership", title: "Leadership & Community", tone: "plum" },
+  { id: "timeline", title: "Timeline", tone: "mist" },
+  { id: "notes", title: "Notes", tone: "paper" },
+  { id: "contact", title: "Contact", tone: "ink" },
+] as const satisfies readonly { id: string; title: string; tone: Tone }[];

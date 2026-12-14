@@ -55,7 +55,7 @@ export function Projects() {
                   {fields.map((f) => (
                     <div key={f.key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
                       <dt className="label pt-1">{f.label}</dt>
-                      <dd>
+                      <dd className="max-w-[68ch]">
                         <Text value={project[f.key]} />
                       </dd>
                     </div>
@@ -102,7 +102,7 @@ export function Projects() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1.5 text-[0.95rem]">{item.summary}</p>
+                <p className="mt-1.5 max-w-[72ch] text-[0.95rem]">{item.summary}</p>
                 {item.note && (
                   <p className="mt-1.5">
                     <Text value={item.note} />
