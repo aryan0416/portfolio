@@ -1,5 +1,5 @@
 import { TextLink } from "@/components/TextLink";
-import { isTodo, site, socials } from "@/content";
+import { headline, isTodo, site, socials } from "@/content";
 
 const heroLinks = [
   ...socials.filter((s) => ["GitHub", "LinkedIn", "LeetCode"].includes(s.label)),
@@ -25,7 +25,24 @@ export function Hero() {
       data-hero=""
       className="pb-section pt-20 sm:pt-28 lg:pt-36"
     >
-      <p className="label hero-rise mb-6 flex flex-wrap gap-x-8 gap-y-1" style={delay(0)}>
+      <a
+        href={headline.href}
+        className="hero-rise group mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/[0.06] py-1.5 pr-4 pl-1.5 text-sm transition-colors duration-300 hover:border-accent hover:bg-accent/10"
+        style={delay(0)}
+      >
+        <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.7rem] font-medium tracking-wider text-paper uppercase">
+          Highlight
+        </span>
+        <span>
+          <strong className="font-semibold">{headline.label}</strong>
+          <span className="text-muted underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
+            {" "}
+            with {headline.project}
+          </span>
+        </span>
+      </a>
+
+      <p className="label hero-rise mb-6 flex flex-wrap gap-x-8 gap-y-1" style={delay(40)}>
         <span>{site.location}</span>
         <span>{site.university}</span>
       </p>

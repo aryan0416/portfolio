@@ -56,7 +56,7 @@ export const isTodo = (value: string) => value.trim().startsWith("TODO");
 export const site = {
   name: "Aryan Dahiya",
   role: "CS (AI/ML) undergrad who builds ML systems and ships products",
-  location: "Sonipat, Haryana, India",
+  location: "Mohali, Punjab",
   university: "Chandigarh University",
   degree: "B.E. Computer Science & Engineering (AI & ML)",
   year: "3rd year",
@@ -70,6 +70,13 @@ export const site = {
   url: "https://aryan-dahiya.netlify.app",
   builtYear: "2026",
 } as const;
+
+/** Headline achievement shown at the top of the hero. */
+export const headline = {
+  label: "Winner, IBM National Hackathon",
+  project: "RoadSafe AI",
+  href: "#roadsafe-ai",
+};
 
 export const socials: Link[] = [
   { label: "GitHub", href: "https://github.com/aryan0416" },
@@ -738,3 +745,57 @@ export const sections = [
   { id: "notes", title: "Notes", tone: "paper" },
   { id: "contact", title: "Contact", tone: "ink" },
 ] as const satisfies readonly { id: string; title: string; tone: Tone }[];
+
+/* ------------------------------------------------------------------ */
+/* Gallery (floating button, opens a modal)                            */
+/* ------------------------------------------------------------------ */
+
+export type GalleryPhoto = {
+  /** Path under /public, e.g. "/gallery/ibm-hackathon-1.jpg". "TODO:" shows a placeholder frame. */
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type GalleryEvent = {
+  event: string;
+  date: string;
+  photos: GalleryPhoto[];
+};
+
+/**
+ * Add photos to public/gallery/ and list them here. Placeholders show until
+ * every "TODO:" src is replaced.
+ */
+export const gallery: GalleryEvent[] = [
+  {
+    event: "IBM National Hackathon",
+    date: "TODO: date",
+    photos: [
+      { src: "TODO: /gallery/ibm-hackathon-1.jpg", alt: "TODO: describe the photo" },
+      { src: "TODO: /gallery/ibm-hackathon-2.jpg", alt: "TODO: describe the photo" },
+      { src: "TODO: /gallery/ibm-hackathon-3.jpg", alt: "TODO: describe the photo" },
+    ],
+  },
+  {
+    event: "IEEE IC2E3-2026, NIT Uttarakhand",
+    date: "2026",
+    photos: [
+      { src: "TODO: /gallery/ic2e3-1.jpg", alt: "TODO: describe the photo" },
+      { src: "TODO: /gallery/ic2e3-2.jpg", alt: "TODO: describe the photo" },
+    ],
+  },
+  {
+    event: "IBM SkillsBuild workshops",
+    date: "TODO: date",
+    photos: [
+      { src: "TODO: /gallery/skillsbuild-1.jpg", alt: "TODO: describe the photo" },
+      { src: "TODO: /gallery/skillsbuild-2.jpg", alt: "TODO: describe the photo" },
+    ],
+  },
+  {
+    event: "CodeChef CU events",
+    date: "TODO: date",
+    photos: [{ src: "TODO: /gallery/codechef-cu-1.jpg", alt: "TODO: describe the photo" }],
+  },
+];

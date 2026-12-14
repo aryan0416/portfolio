@@ -29,7 +29,11 @@ export function Projects() {
           return (
             <li key={project.slug}>
               <Reveal>
-                <article aria-labelledby={`${project.slug}-title`} className="group relative">
+                <article
+                  id={project.slug}
+                  aria-labelledby={`${project.slug}-title`}
+                  className="group relative scroll-mt-28"
+                >
                   {/* Accent bar in the margin that grows while the project is hovered */}
                   <span
                     aria-hidden="true"

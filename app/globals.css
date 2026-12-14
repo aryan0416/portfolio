@@ -67,6 +67,11 @@
     letter-spacing: -0.02em;
   }
 
+  /* Lock the page behind an open modal */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   ::selection {
     @apply bg-accent text-paper;
   }
@@ -95,6 +100,23 @@
 }
 
 @layer components {
+  /*
+   * Full-bleed band: breaks out of the content column to span the whole
+   * window, edge to edge. --page-edge is the distance from the window edge to
+   * the page grid, so inner content can line up with the rest of the page.
+   */
+  .bleed-x {
+    --page-edge: calc(max(0px, (100vw - 76rem) / 2) + 1.5rem);
+    margin-right: calc(-1 * var(--page-edge));
+    margin-left: calc(-1 * var(--page-edge));
+  }
+  @media (min-width: 1024px) {
+    /* On wide screens the content column starts after the 12rem label column + 4rem gap. */
+    .bleed-x {
+      margin-left: calc(-1 * (var(--page-edge) + 16rem));
+    }
+  }
+
   /* Thin accent bar across the top that fills as you scroll (CSS scroll timeline, no JS). */
   .scroll-progress {
     display: none;
@@ -186,4 +208,29 @@
   from {
     transform: scaleX(0);
   }
+}
+
+/* Gallery modal: blurred backdrop, soft fade and scale in */
+.gallery-dialog {
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 250ms ease,
+    scale 250ms ease,
+    overlay 250ms allow-discrete,
+    display 250ms allow-discrete;
+}
+.gallery-dialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  .gallery-dialog[open] {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.gallery-dialog::backdrop {
+  background: rgb(20 20 20 / 0.35);
+  backdrop-filter: blur(10px);
 }

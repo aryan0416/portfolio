@@ -10,7 +10,7 @@ import { experience } from "@/content";
  */
 export function Experience() {
   return (
-    <div className="relative isolate mr-[calc(-1*(max(0px,(100vw-76rem)/2)+1.5rem))] overflow-x-clip">
+    <div className="bleed-x relative isolate overflow-x-clip">
       {/* Soft colour fields behind the glass, so the blur has something to catch */}
       <div
         aria-hidden="true"
@@ -34,7 +34,10 @@ export function Experience() {
         data-hscroll=""
         className="snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-6 [scrollbar-width:thin]"
       >
-        <ol data-hscroll-track="" className="relative flex w-max gap-6 pt-12 pr-[12vw]">
+        <ol
+          data-hscroll-track=""
+          className="relative flex w-max gap-6 pt-12 pr-[var(--page-edge)] pl-[var(--page-edge)]"
+        >
           {/* Timeline axis across the whole track, and the accent fill drawn with scroll */}
           <span aria-hidden="true" className="absolute top-6 right-0 left-0 h-px bg-rule" />
           <span

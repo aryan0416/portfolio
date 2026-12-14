@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Animations } from "@/components/Animations";
+import { Gallery } from "@/components/Gallery";
 import { ScrollTone } from "@/components/ScrollTone";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Gallery />
       </body>
     </html>
   );
