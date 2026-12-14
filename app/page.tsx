@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CompetitiveProgramming } from "@/components/CompetitiveProgramming";
 import { Contact } from "@/components/Contact";
+import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { Leadership } from "@/components/Leadership";
 import { Notes, publishedNotes } from "@/components/Notes";
@@ -15,6 +16,7 @@ type SectionId = (typeof sections)[number]["id"];
 
 const body: Record<SectionId, ReactNode> = {
   projects: <Projects />,
+  experience: <Experience />,
   research: <Research />,
   "competitive-programming": <CompetitiveProgramming />,
   leadership: <Leadership />,

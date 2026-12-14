@@ -244,6 +244,88 @@ export const moreWork: MoreWorkItem[] = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Experience (internships, newest first)                              */
+/* ------------------------------------------------------------------ */
+
+export type Internship = {
+  role: string;
+  org: string;
+  dates: string;
+  location: string;
+  points: string[];
+};
+
+export const experience: Internship[] = [
+  {
+    role: "Intern",
+    org: "Infosys Springboard",
+    dates: "Aug 2026 to present",
+    location: "Remote",
+    points: ["Internship in IT infrastructure and IT management."],
+  },
+  {
+    role: "Machine Learning Intern",
+    org: "Yuva Intern",
+    dates: "Jul 2026 to Sep 2026",
+    location: "Remote",
+    points: [
+      "Built an agribusiness dataset of 15,000+ data points and improved its data quality by 18%.",
+      "Used exploratory analysis in Python to link weather anomalies to crop productivity.",
+      "Built and tuned an ML pipeline that forecasts crop yields with 92.4% accuracy.",
+    ],
+  },
+  {
+    role: "Research Intern",
+    org: "TBI GEU",
+    dates: "Jun 2026 to Aug 2026",
+    location: "Dehradun, remote",
+    points: [
+      "Led a 10-week capstone research project on practical applications of generative AI.",
+      "Designed the end-to-end methodology for a publishable research question.",
+      "Drafted and revised academic manuscripts through structured mentor feedback.",
+    ],
+  },
+  {
+    role: "Virtual Intern, Artificial Intelligence",
+    org: "Cisco Networking Academy",
+    dates: "Jun 2026 to Aug 2026",
+    location: "Remote",
+    points: [
+      "Completed the Cisco AICTE Virtual Internship Program 2026 in artificial intelligence.",
+    ],
+  },
+  {
+    role: "Intern",
+    org: "IEEE Robotics and Automation Society",
+    dates: "Aug 2025 to Sep 2025",
+    location: "Remote",
+    points: [
+      "Three-week hands-on internship in embedded systems, IoT and PCB design.",
+      "Designed and analysed PCB schematics and layouts.",
+      "Wrote ESP32 firmware that interfaces sensors and communication modules, with IoT connectivity for real-time monitoring.",
+    ],
+  },
+  {
+    role: "AI/ML Intern",
+    org: "IBM",
+    dates: "Jun 2025 to Aug 2025",
+    location: "Remote",
+    points: [
+      "Built and trained a CNN in TensorFlow/Keras for dog vs cat image classification.",
+      "Added preprocessing and augmentation (flips, rotation, normalisation) to make the model more robust.",
+      "Tuned hyperparameters and used dropout and batch normalisation to reduce overfitting.",
+    ],
+  },
+  {
+    role: "Data Analyst Intern",
+    org: "Teachnook",
+    dates: "Oct 2024 to Nov 2024",
+    location: "Remote",
+    points: ["Data analysis in Python."],
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Research & publications                                             */
 /* ------------------------------------------------------------------ */
 
@@ -313,15 +395,47 @@ export const competitiveProgramming = {
 /* Leadership & community                                              */
 /* ------------------------------------------------------------------ */
 
-export const leadership: { role: string; detail: string; note?: string }[] = [
+export type Role = {
+  role: string;
+  org: string;
+  dates: string;
+  detail?: string;
+  note?: string;
+};
+
+export const leadership: Role[] = [
   {
-    role: "IBM SkillsBuild Student Ambassador",
-    detail: "5+ workshops, 250+ students onboarded; Community Leader of the Month (Oct 2026).",
+    role: "Vice President",
+    org: "CodeChef Student Chapter, Chandigarh University",
+    dates: "Oct 2026 to present",
+    note: "TODO: one line on what you run or organise",
   },
   {
-    role: "Vice President, CodeChef CU",
-    detail: "Chandigarh University.",
-    note: "TODO: one line on what you run or organise",
+    role: "IBM SkillsBuild Student Ambassador",
+    org: "Student Ambassador Program with IBM SkillsBuild",
+    dates: "Sep 2026 to present",
+    detail:
+      "Selected through a competitive process. Ran 5+ workshops and onboarded 250+ students to free technology and career learning. Community Leader of the Month, Oct 2026.",
+  },
+  {
+    role: "Joint Secretary",
+    org: "TechTatva Club, Chandigarh University",
+    dates: "Jul 2026 to present",
+  },
+  {
+    role: "Class Representative",
+    org: "Chandigarh University",
+    dates: "Jan 2026 to May 2026",
+  },
+  {
+    role: "Webmaster",
+    org: "IEEE Chandigarh University",
+    dates: "Mar 2025 to Jun 2026",
+  },
+  {
+    role: "Member",
+    org: "IEEE Chandigarh University",
+    dates: "Jan 2025 to present",
   },
 ];
 
@@ -336,9 +450,15 @@ export const certifications = [
 /* ------------------------------------------------------------------ */
 
 export const timeline: TimelineEntry[] = [
-  { date: "TODO: date", event: "Joined Chandigarh University (B.E. CSE AI/ML)" },
+  {
+    date: "Aug 2024",
+    event: "Joined Chandigarh University (B.E. CSE, AI/ML specialisation with IBM)",
+  },
+  { date: "Oct 2024", event: "First internship: data analyst intern at Teachnook" },
+  { date: "Jun 2025", event: "AI/ML intern at IBM" },
   { date: "TODO: date", event: "IBM National Hackathon winner (RoadSafe AI)" },
-  { date: "Jul 2026", event: "Microsoft AZ-900" },
+  { date: "Jun 2026", event: "Research intern at TBI GEU" },
+  { date: "Jul 2026", event: "Microsoft AZ-900; machine learning intern at Yuva Intern" },
   { date: "2026", event: "IEEE IC2E3 paper (oral presentation)" },
   {
     date: "Oct 2026",
@@ -384,6 +504,7 @@ export const notes: { title: string; date: string; href: string }[] = [
 
 export const nav: Link[] = [
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Research", href: "#research" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -398,10 +519,11 @@ export type Tone = "paper" | "clay" | "sage" | "plum" | "mist" | "ink";
 /** Numbered sections, in page order. The hero (#about) sits above these. */
 export const sections = [
   { id: "projects", title: "Selected Projects", tone: "paper" },
+  { id: "experience", title: "Experience", tone: "mist" },
   { id: "research", title: "Research & Publications", tone: "clay" },
   { id: "competitive-programming", title: "Competitive Programming", tone: "sage" },
   { id: "leadership", title: "Leadership & Community", tone: "plum" },
-  { id: "timeline", title: "Timeline", tone: "mist" },
+  { id: "timeline", title: "Timeline", tone: "paper" },
   { id: "notes", title: "Notes", tone: "paper" },
   { id: "contact", title: "Contact", tone: "ink" },
 ] as const satisfies readonly { id: string; title: string; tone: Tone }[];

@@ -14,9 +14,9 @@ export function SiteHeader() {
           <span className="sr-only sm:not-sr-only">{site.name}</span>
         </a>
         <nav aria-label="Primary">
-          <ul className="flex gap-4 font-mono text-label uppercase sm:gap-6">
+          <ul className="flex gap-3 font-mono text-label uppercase sm:gap-6">
             {nav.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className={item.href === "#about" ? "max-sm:hidden" : undefined}>
                 <a
                   href={item.href}
                   className="relative text-muted transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100"

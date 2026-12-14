@@ -17,6 +17,7 @@ const EASE = "power3.out";
  *   data-rule           1px rule that draws left to right
  *   data-diagram        flow diagram: boxes pop in, arrows draw
  *   data-timeline-line  vertical line scrubbed to scroll
+ *   data-snake / data-snake-line / data-pop   experience path drawn with scroll, cards pop in
  *   data-hero / data-hero-name   pinned hero; the name lifts and shrinks with scroll
  *   data-marquee-row    toolkit rows that slide with scroll (data-direction="-1" reverses)
  *
