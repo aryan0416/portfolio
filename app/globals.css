@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens
+ * Tailwind v4 keeps its theme config in CSS: every variable in @theme
+ * becomes a utility (e.g. --color-ink -> text-ink, --spacing-section -> py-section).
+ */
+@theme {
+  /* Colour */
+  --color-paper: #f1efeb; /* page background */
+  --color-paper-deep: #e8e5df; /* subtle fills, code blocks */
+  --color-ink: #1a1a1a; /* body text */
+  --color-muted: #5c5852; /* secondary text, captions */
+  --color-rule: #d6d2ca; /* 1px section rules */
+  --color-accent: #1f3a5f; /* deep ink-blue, used sparingly */
+
+  /* Type families (variables are injected by next/font in app/layout.tsx) */
+  --font-serif: var(--font-instrument-serif), "EB Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Type scale */
+  --text-label: 0.75rem; /* mono labels, dates, captions */
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  --text-display: clamp(2.75rem, 6vw + 1rem, 4.5rem); /* hero name */
+  --text-display--line-height: 1.02;
+  --text-heading: clamp(1.875rem, 2.5vw + 1rem, 2.5rem); /* section titles */
+  --text-heading--line-height: 1.1;
+
+  /* Layout */
+  --container-column: 45rem; /* 720px reading column */
+  --spacing-gutter: 1.5rem; /* side padding on small screens */
+  --spacing-section: 6rem; /* vertical rhythm between sections */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* anchor targets clear the sticky nav */
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+
+  /* Visible, consistent keyboard focus */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small-caps style mono label: "01 — Selected Projects" */
+  .label {
+    @apply font-mono text-label uppercase text-muted;
+  }
+
+  /* Text link with a thin underline that strengthens on hover */
+  .link {
+    @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent;
+  }
+}
