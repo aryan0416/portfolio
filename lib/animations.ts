@@ -17,7 +17,7 @@ const EASE = "power3.out";
  *   data-rule           1px rule that draws left to right
  *   data-diagram        flow diagram: boxes pop in, arrows draw
  *   data-timeline-line  vertical line scrubbed to scroll
- *   data-snake / data-snake-line / data-pop   experience path drawn with scroll, cards pop in
+ *   data-hscroll (+ -track, -fill, -card)   experience: pinned, track slides sideways with scroll
  *   data-hero / data-hero-name   pinned hero; the name lifts and shrinks with scroll
  *   data-marquee-row    toolkit rows that slide with scroll (data-direction="-1" reverses)
  *
@@ -123,6 +123,56 @@ export function initAnimations() {
     };
   });
 
+  /* ---------- Experience: pin and slide the timeline sideways (desktop) ---------- */
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
+    const wrapper = document.querySelector<HTMLElement>("[data-hscroll]");
+    const track = document.querySelector<HTMLElement>("[data-hscroll-track]");
+    const section = wrapper?.closest("section");
+    if (!wrapper || !track || !section) return;
+
+    // Native sideways scrolling is the fallback; GSAP drives it here instead.
+    wrapper.style.overflow = "visible";
+    wrapper.style.scrollSnapType = "none";
+    const distance = () => Math.max(0, track.scrollWidth - wrapper.clientWidth);
+
+    const slide = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: "top top",
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
+    slide
+      .to(track, { x: () => -distance(), ease: "none" }, 0)
+      .fromTo("[data-hscroll-fill]", { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0)
+      .to("[data-glass-blob]", { xPercent: (i) => [-40, 30, -20][i % 3], ease: "none" }, 0);
+
+    // Each card sharpens into place as it slides into view.
+    gsap.utils.toArray<HTMLElement>("[data-hscroll-card]").forEach((card) => {
+      gsap.from(card, {
+        autoAlpha: 0.25,
+        scale: 0.92,
+        y: 24,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          containerAnimation: slide,
+          start: "left 95%",
+          end: "left 65%",
+          scrub: true,
+        },
+      });
+    });
+
+    return () => {
+      wrapper.style.overflow = "";
+      wrapper.style.scrollSnapType = "";
+    };
+  });
+
   /* ---------- Pinned hero with scrubbed parallax (desktop only) ---------- */
   mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
     const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -143,6 +193,11 @@ export function initAnimations() {
         0,
       );
   });
+
+  // Opening a collapsible list changes the page height; re-measure triggers.
+  document
+    .querySelectorAll("details")
+    .forEach((d) => d.addEventListener("toggle", () => ScrollTrigger.refresh()));
 
   // Fonts change line breaks and heights; re-measure once they're in.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
