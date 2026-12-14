@@ -7,7 +7,9 @@ export function SiteFooter() {
         <p>
           {site.name} · {site.location}
         </p>
-        <p>Designed &amp; built by {site.name} · {site.builtYear}</p>
+        <p>
+          Designed &amp; built by {site.name} · {site.builtYear}
+        </p>
       </div>
     </footer>
   );

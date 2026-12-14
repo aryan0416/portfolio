@@ -8,6 +8,7 @@ import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
 import { Section } from "@/components/Section";
 import { Timeline } from "@/components/Timeline";
+import { Toolkit } from "@/components/Toolkit";
 import { sections } from "@/content";
 
 type SectionId = (typeof sections)[number]["id"];
@@ -29,6 +30,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Toolkit />
 
       {visibleSections.map((section, i) => (
         <Section

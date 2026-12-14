@@ -8,7 +8,9 @@ export function SiteHeader() {
           href="#top"
           className="whitespace-nowrap font-serif text-xl leading-none hover:text-accent"
         >
-          <span className="sm:hidden" aria-hidden="true">AD</span>
+          <span className="sm:hidden" aria-hidden="true">
+            AD
+          </span>
           <span className="sr-only sm:not-sr-only">{site.name}</span>
         </a>
         <nav aria-label="Primary">
@@ -17,7 +19,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+                  className="relative text-muted transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100"
                 >
                   {item.label}
                 </a>

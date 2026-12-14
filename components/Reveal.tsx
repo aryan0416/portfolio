@@ -1,23 +1,10 @@
-"use client";
-
-import { domAnimation, LazyMotion, m, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
-/** Subtle fade + 12px rise the first time content scrolls into view. Off for reduced motion. */
-export function Reveal({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
-
+/** Marks a block to fade and lift in as it scrolls into view (see Animations.tsx). */
+export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <LazyMotion features={domAnimation} strict>
-      <m.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        {children}
-      </m.div>
-    </LazyMotion>
+    <div data-reveal="" className={className}>
+      {children}
+    </div>
   );
 }

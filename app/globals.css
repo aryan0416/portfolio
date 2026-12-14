@@ -14,7 +14,7 @@
   --color-accent: #1f3a5f; /* deep ink-blue, used sparingly */
 
   /* Type families (variables are injected by next/font in app/layout.tsx) */
-  --font-serif: var(--font-instrument-serif), "EB Garamond", Georgia, serif;
+  --font-serif: var(--font-fraunces), "EB Garamond", Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
@@ -35,58 +35,35 @@
 }
 
 /*
- * Scroll tones. components/ScrollTone.tsx sets html[data-tone] to the tone of
- * the section in the middle of the screen; colours ease between tones.
- * Every pair below meets WCAG AA (4.5:1) for text.
+ * Scroll tones: components/ScrollTone.tsx blends these colour variables with
+ * the scroll position (palettes live in lib/tones.ts). Without JavaScript the
+ * page simply keeps the default paper tone above.
  */
-html[data-tone="clay"] {
-  --color-paper: #efe7de;
-  --color-rule: #d9cbbd;
-  --color-accent: #9a3b1f; /* rust */
-}
-html[data-tone="sage"] {
-  --color-paper: #e6ebe2;
-  --color-rule: #c9d1c3;
-  --color-accent: #35552f; /* moss */
-}
-html[data-tone="plum"] {
-  --color-paper: #ece6ea;
-  --color-rule: #d4c9d0;
-  --color-accent: #5b3a5e; /* plum */
-}
-html[data-tone="mist"] {
-  --color-paper: #e4e9ee;
-  --color-rule: #c8d0d8;
-  --color-accent: #1f3a5f; /* ink-blue */
-}
-html[data-tone="ink"] {
-  --color-paper: #161616;
-  --color-ink: #f1efeb;
-  --color-muted: #a9a49c;
-  --color-rule: #3a3834;
-  --color-accent: #e8a66e; /* warm amber on dark */
-}
 
 @layer base {
-  /* Let colours ease when the tone changes (utility transitions still win). */
-  *,
-  *::before,
-  *::after {
-    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-    transition-duration: 700ms;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth; /* fallback when smooth scrolling (Lenis) is off */
     scroll-padding-top: 5rem; /* anchor targets clear the sticky nav */
   }
 
   body {
+    overflow-x: clip; /* full-bleed toolkit band never causes sideways scroll */
     @apply bg-paper font-sans text-ink antialiased;
     font-size: 1.0625rem;
+    font-weight: 450; /* a touch heavier than regular for a sturdier read */
     line-height: 1.65;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Serif headings: Fraunces at medium weight, slightly soft, tight tracking at large sizes */
+  .font-serif {
+    font-weight: 500;
+    font-variation-settings: "SOFT" 30;
+  }
+  h1.font-serif,
+  h2.font-serif {
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -137,12 +114,48 @@ html[data-tone="ink"] {
 
   /* Small-caps style mono label: "01 — Selected Projects" */
   .label {
-    @apply font-mono text-label uppercase text-muted;
+    @apply font-mono text-label font-medium uppercase text-muted;
   }
 
-  /* Text link with a thin underline that strengthens on hover */
+  /* Text link: faint underline at rest; on hover an accent line grows from the left. */
   .link {
-    @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent;
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      color 200ms,
+      text-decoration-color 200ms,
+      background-size 350ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .link:hover {
+    color: var(--color-accent);
+    text-decoration-color: transparent;
+    background-size: 100% 1px;
+  }
+
+  /* Hero entrance: staggered rise, set per element with animation-delay */
+  .hero-rise {
+    animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.14em; /* keep descenders inside the mask */
+    margin-bottom: -0.14em;
+  }
+  .hero-mask > span {
+    display: inline-block;
+    animation: mask-up 1100ms cubic-bezier(0.2, 0.75, 0.1, 1) both;
+  }
+  .hero-rule {
+    transform-origin: 0 50%;
+    animation: draw-x 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 }
 
@@ -152,5 +165,24 @@ html[data-tone="ink"] {
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes mask-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
   }
 }

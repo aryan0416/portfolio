@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { Text } from "@/components/Text";
 import { certifications, leadership } from "@/content";
 
@@ -7,10 +8,12 @@ export function Leadership() {
       <ul className="space-y-8">
         {leadership.map((item) => (
           <li key={item.role}>
-            <h3 className="font-serif text-2xl">{item.role}</h3>
-            <p className="mt-1">
-              {item.detail} {item.note && <Text value={item.note} />}
-            </p>
+            <Reveal>
+              <h3 className="font-serif text-2xl">{item.role}</h3>
+              <p className="mt-1">
+                {item.detail} {item.note && <Text value={item.note} />}
+              </p>
+            </Reveal>
           </li>
         ))}
       </ul>

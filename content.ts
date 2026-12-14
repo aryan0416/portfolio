@@ -112,7 +112,13 @@ export const featuredProjects: FeaturedProject[] = [
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/reefcatch-cp_project" }],
     diagram: {
       caption: "From a single label to a calibrated prediction set",
-      steps: ["On-deck image", "Species classifier", "Calibration set", "Conformal threshold", "Prediction set"],
+      steps: [
+        "On-deck image",
+        "Species classifier",
+        "Calibration set",
+        "Conformal threshold",
+        "Prediction set",
+      ],
     },
   },
   {
@@ -125,12 +131,21 @@ export const featuredProjects: FeaturedProject[] = [
       "An end-to-end PySpark pipeline: explicit-schema ingestion to Parquet, cleaning, an order-grain fact table with a row-count integrity check, monthly cohort retention, RFM customer segmentation, delivery lateness and review-impact analysis, and time-split Spark MLlib models (logistic regression, random forest) for late-delivery prediction. Runs locally or on Databricks; has tests.",
     decision:
       "Spark for all heavy work, pandas only for small aggregate tables; a time-based train/test split to avoid leakage.",
-    outcome: "TODO: repeat-purchase rate, late-delivery %, model AUC (from `python run_pipeline.py`)",
+    outcome:
+      "TODO: repeat-purchase rate, late-delivery %, model AUC (from `python run_pipeline.py`)",
     stack: ["PySpark", "Spark MLlib", "Parquet", "pandas", "matplotlib", "Databricks"],
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/ecommerce-spark-insights" }],
     diagram: {
       caption: "PySpark pipeline, raw CSVs to reports",
-      steps: ["CSV", "Ingestion (Parquet)", "Cleaning", "Fact table", "Cohort · RFM · Delivery", "MLlib", "Reports"],
+      steps: [
+        "CSV",
+        "Ingestion (Parquet)",
+        "Cleaning",
+        "Fact table",
+        "Cohort · RFM · Delivery",
+        "MLlib",
+        "Reports",
+      ],
     },
   },
   {
@@ -157,7 +172,14 @@ export const featuredProjects: FeaturedProject[] = [
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/doculinguaai" }],
     diagram: {
       caption: "Local-first flow: OCR, PII redaction and translation run on the server",
-      steps: ["Upload", "OCR", "PII redaction", "Offline translation", "Summary · Q&A · Quiz", "Text-to-speech"],
+      steps: [
+        "Upload",
+        "OCR",
+        "PII redaction",
+        "Offline translation",
+        "Summary · Q&A · Quiz",
+        "Text-to-speech",
+      ],
     },
   },
 ];
@@ -227,8 +249,7 @@ export const moreWork: MoreWorkItem[] = [
 
 export const publications: Publication[] = [
   {
-    title:
-      "Predictive Burnout Detection Using Heart Rate Variability and Machine Learning Models",
+    title: "Predictive Burnout Detection Using Heart Rate Variability and Machine Learning Models",
     venue: "IEEE IC2E3-2026, NIT Uttarakhand",
     status: "Published · oral presentation",
     contribution: "TODO: one-line contribution",
@@ -295,8 +316,7 @@ export const competitiveProgramming = {
 export const leadership: { role: string; detail: string; note?: string }[] = [
   {
     role: "IBM SkillsBuild Student Ambassador",
-    detail:
-      "5+ workshops, 250+ students onboarded; Community Leader of the Month (Oct 2026).",
+    detail: "5+ workshops, 250+ students onboarded; Community Leader of the Month (Oct 2026).",
   },
   {
     role: "Vice President, CodeChef CU",

@@ -8,11 +8,11 @@ Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh Uni
 
 - [Next.js](https://nextjs.org) 16 (App Router) + TypeScript
 - Tailwind CSS v4, with design tokens in `app/globals.css`
-- Framer Motion for small scroll reveals, plus scroll-driven section colours and a CSS scroll-progress bar (all reduced for reduced-motion users)
-- Fonts via `next/font`: Instrument Serif, Inter, IBM Plex Mono
+- GSAP (ScrollTrigger, SplitText, DrawSVG) + Lenis smooth scrolling: pinned hero, split-text headings, scrubbed toolkit band, self-drawing diagrams, plus scroll-blended section colours. All motion is off for reduced-motion users, and the animation code loads after first paint.
+- Fonts via `next/font`: Fraunces, Inter, IBM Plex Mono
 - Static export (`out/`), deployed on Netlify (`netlify.toml`)
 
-Lighthouse (local production build): Performance 98, Accessibility 100, Best Practices 100, SEO 100.
+Lighthouse (local production build): Performance 92–96, Accessibility 100, Best Practices 100, SEO 100.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ npm start         # serve the production build
 
 ## Editing content
 
-Everything on the page comes from `content.ts`: profile, projects, publications, timeline and links. Each section has a colour `tone`; the tones themselves are defined in `app/globals.css`. Values that start with `TODO:` are placeholders; they show as dashed text on the page (and placeholder links are hidden) until filled in.
+Everything on the page comes from `content.ts`: profile, projects, publications, timeline and links. Each section has a colour `tone`; the palettes are in `lib/tones.ts`. Values that start with `TODO:` are placeholders; they show as dashed text on the page (and placeholder links are hidden) until filled in.
 
 ## Structure
 
