@@ -21,14 +21,19 @@ export function Gallery() {
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-haspopup="dialog"
-        className="group fixed right-5 bottom-5 z-50 flex items-center gap-3 rounded-xl border border-ink/10 bg-paper/70 py-2.5 pr-4 pl-2.5 font-mono text-xs tracking-wider uppercase shadow-[0_8px_30px_rgb(0_0_0/0.12)] backdrop-blur-xl transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/50 sm:right-8 sm:bottom-8"
+        className="group fixed bottom-5 left-5 z-50 flex items-center gap-4 rounded-2xl border border-ink/15 bg-paper/75 py-3 pr-6 pl-3 font-mono text-sm font-medium tracking-wider uppercase shadow-[0_10px_36px_rgb(0_0_0/0.16)] backdrop-blur-xl transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_16px_44px_rgb(0_0_0/0.2)] sm:bottom-8 sm:left-8"
       >
         {/* Tiny stacked-frames mark */}
-        <span aria-hidden="true" className="relative h-7 w-9">
+        <span aria-hidden="true" className="relative h-10 w-12">
           <span className="absolute inset-0 translate-x-1 -translate-y-1 rounded-md border border-ink/30 bg-paper transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" />
           <span className="absolute inset-0 rounded-md border border-ink/50 bg-accent/15" />
         </span>
-        Gallery
+        <span className="flex flex-col items-start leading-tight">
+          Gallery
+          <span className="text-[0.65rem] font-normal tracking-normal text-muted normal-case">
+            Events and moments
+          </span>
+        </span>
       </button>
 
       <dialog
