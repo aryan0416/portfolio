@@ -10,7 +10,7 @@ Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh Uni
 - Tailwind CSS v4, with design tokens in `app/globals.css`
 - Framer Motion for small scroll reveals (disabled for reduced-motion users)
 - Fonts via `next/font`: Instrument Serif, Inter, IBM Plex Mono
-- Deployed on Vercel
+- Static export (`out/`), deployed on Netlify (`netlify.toml`)
 
 Lighthouse (local production build): Performance 98, Accessibility 100, Best Practices 100, SEO 100.
 

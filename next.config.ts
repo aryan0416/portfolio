@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Single static page: export plain HTML/CSS/JS to `out/` so any static host
+  // (Netlify) can serve it with no server runtime.
+  output: "export",
   // Keep the repo clean: don't generate extra tooling instruction files.
   agentRules: false,
   experimental: {
