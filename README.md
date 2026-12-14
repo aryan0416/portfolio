@@ -1,6 +1,6 @@
 # Aryan Dahiya's portfolio
 
-Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh University who builds ML systems and ships products. Minimal, editorial layout: selected projects as short case studies with diagrams, research, competitive programming, leadership and a timeline.
+Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh University who builds ML systems and ships products. Minimal, editorial layout: selected projects as short case studies with diagrams, research, experience, competitive programming, leadership and certifications.
 
 **Live:** https://aryan-dahiya.netlify.app
 
@@ -31,7 +31,7 @@ npm start         # serve the production build
 
 ## Editing content
 
-Everything on the page comes from `content.ts`: profile, projects, publications, timeline and links. Each section has a colour `tone`; the palettes are in `lib/tones.ts`. Values that start with `TODO:` are placeholders; they show as dashed text on the page (and placeholder links are hidden) until filled in.
+Everything on the page comes from `content.ts`: profile, projects, experience, publications, certifications, gallery photos and links. Each section has a colour `tone`; the palettes are in `lib/tones.ts`. Values that start with `TODO:` are placeholders; they show as dashed text on the page (and placeholder links are hidden) until filled in.
 
 ## Structure
 
@@ -41,7 +41,7 @@ app/
   layout.tsx       fonts, metadata, header, footer, skip link
   page.tsx         section order
   icon.svg         favicon
-components/        Hero, Projects, FlowDiagram, Research, Timeline, ...
+components/        Hero, Projects, Experience, Certifications, Gallery, ...
 content.ts         all site content
 ```
 

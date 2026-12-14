@@ -9,7 +9,6 @@ import { Notes, publishedNotes } from "@/components/Notes";
 import { Projects } from "@/components/Projects";
 import { Research } from "@/components/Research";
 import { Section } from "@/components/Section";
-import { Timeline } from "@/components/Timeline";
 import { Toolkit } from "@/components/Toolkit";
 import { sections } from "@/content";
 
@@ -22,7 +21,6 @@ const body: Record<SectionId, ReactNode> = {
   "competitive-programming": <CompetitiveProgramming />,
   leadership: <Leadership />,
   certifications: <Certifications />,
-  timeline: <Timeline />,
   notes: <Notes />,
   contact: <Contact />,
 };

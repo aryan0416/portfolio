@@ -16,7 +16,6 @@ const EASE = "power3.out";
  *   data-reveal         block that fades/lifts in (batched + staggered)
  *   data-rule           1px rule that draws left to right
  *   data-diagram        flow diagram: boxes pop in, arrows draw
- *   data-timeline-line  vertical line scrubbed to scroll
  *   data-hscroll (+ -track, -fill, -card)   experience: pinned, track slides sideways with scroll
  *   data-hero / data-hero-name   pinned hero; the name lifts and shrinks with scroll
  *   data-marquee-row    toolkit rows that slide with scroll (data-direction="-1" reverses)
@@ -85,16 +84,6 @@ export function initAnimations() {
             { autoAlpha: 0, y: 8, scale: 0.94, duration: 0.45, ease: "back.out(2)" },
             i * 0.18 + 0.12,
           );
-      });
-    });
-
-    /* ---------- Timeline line scrubbed to scroll ---------- */
-    gsap.utils.toArray<HTMLElement>("[data-timeline-line]").forEach((el) => {
-      gsap.from(el, {
-        scaleY: 0,
-        transformOrigin: "50% 0%",
-        ease: "none",
-        scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 60%", scrub: 0.6 },
       });
     });
 

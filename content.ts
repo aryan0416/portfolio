@@ -42,11 +42,6 @@ export type Publication = {
   link: string;
 };
 
-export type TimelineEntry = {
-  date: string;
-  event: string;
-};
-
 export const isTodo = (value: string) => value.trim().startsWith("TODO");
 
 /* ------------------------------------------------------------------ */
@@ -656,29 +651,6 @@ export const moreCertifications: Certification[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Timeline                                                            */
-/* ------------------------------------------------------------------ */
-
-export const timeline: TimelineEntry[] = [
-  {
-    date: "Aug 2024",
-    event: "Joined Chandigarh University (B.E. CSE, AI/ML specialisation with IBM)",
-  },
-  { date: "Oct 2024", event: "First internship: data analyst intern at Teachnook" },
-  { date: "Jun 2025", event: "AI/ML intern at IBM" },
-  { date: "TODO: date", event: "IBM National Hackathon winner (RoadSafe AI)" },
-  { date: "Jun 2026", event: "Research intern at TBI GEU" },
-  { date: "Jul 2026", event: "Microsoft AZ-900; machine learning intern at Yuva Intern" },
-  { date: "2026", event: "IEEE IC2E3 paper (oral presentation)" },
-  {
-    date: "Oct 2026",
-    event: "Aspire Seed Fund; IBM SkillsBuild Community Leader of the Month",
-  },
-  { date: "Nov 2026", event: "LeetCode Knight" },
-  { date: "Dec 2026", event: "Book chapter revision submitted; ReefCatch-CP started" },
-];
-
-/* ------------------------------------------------------------------ */
 /* Skills                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -734,7 +706,6 @@ export const sections = [
   { id: "competitive-programming", title: "Competitive Programming", tone: "sage" },
   { id: "leadership", title: "Leadership & Community", tone: "plum" },
   { id: "certifications", title: "Certifications", tone: "mist" },
-  { id: "timeline", title: "Timeline", tone: "paper" },
   { id: "notes", title: "Notes", tone: "paper" },
   { id: "contact", title: "Contact", tone: "ink" },
 ] as const satisfies readonly { id: string; title: string; tone: Tone }[];
