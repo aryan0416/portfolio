@@ -13,10 +13,7 @@ export function FlowDiagram({ figure, caption, steps }: FlowDiagramProps) {
       <ol className="flex flex-wrap items-center gap-y-3 rounded-sm border border-rule bg-paper-deep/60 p-5">
         {steps.map((step, i) => (
           <li key={step} className="flex items-center">
-            <span className="border border-ink/70 bg-paper px-2.5 py-1.5 font-mono text-xs leading-tight">
-              {step}
-            </span>
-            {i < steps.length - 1 && (
+            {i > 0 && (
               <svg
                 aria-hidden="true"
                 viewBox="0 0 28 10"
@@ -27,6 +24,9 @@ export function FlowDiagram({ figure, caption, steps }: FlowDiagramProps) {
                 <path d="M0 5h25M21 1l4 4-4 4" strokeWidth="1" />
               </svg>
             )}
+            <span className="border border-ink/70 bg-paper px-2.5 py-1.5 font-mono text-xs leading-tight">
+              {step}
+            </span>
           </li>
         ))}
       </ol>

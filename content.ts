@@ -292,7 +292,7 @@ export const competitiveProgramming = {
 /* Leadership & community                                              */
 /* ------------------------------------------------------------------ */
 
-export const leadership = [
+export const leadership: { role: string; detail: string; note?: string }[] = [
   {
     role: "IBM SkillsBuild Student Ambassador",
     detail:
@@ -300,7 +300,8 @@ export const leadership = [
   },
   {
     role: "Vice President, CodeChef CU",
-    detail: "Chandigarh University. TODO: one line on what you run or organise",
+    detail: "Chandigarh University.",
+    note: "TODO: one line on what you run or organise",
   },
 ];
 
