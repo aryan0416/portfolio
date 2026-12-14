@@ -21,7 +21,7 @@ export function Gallery() {
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-haspopup="dialog"
-        className="group fixed bottom-5 left-5 z-50 flex items-center gap-4 rounded-2xl border border-ink/15 bg-paper/75 py-3 pr-6 pl-3 font-mono text-sm font-medium tracking-wider uppercase shadow-[0_10px_36px_rgb(0_0_0/0.16)] backdrop-blur-xl transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_16px_44px_rgb(0_0_0/0.2)] sm:bottom-8 sm:left-8"
+        className="group fixed bottom-5 right-5 z-50 flex items-center gap-4 rounded-2xl border border-ink/15 bg-paper/75 py-3 pr-6 pl-3 font-mono text-sm font-medium tracking-wider uppercase shadow-[0_10px_36px_rgb(0_0_0/0.16)] backdrop-blur-xl transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_16px_44px_rgb(0_0_0/0.2)] sm:bottom-8 sm:right-8"
       >
         {/* Tiny stacked-frames mark */}
         <span aria-hidden="true" className="relative h-10 w-12">
@@ -88,7 +88,9 @@ export function Gallery() {
                         />
                       )}
                       {photo.caption && !isTodo(photo.caption) && (
-                        <figcaption className="mt-2 text-sm text-muted">{photo.caption}</figcaption>
+                        <figcaption className="mt-2 text-sm text-muted">
+                          {photo.caption}
+                        </figcaption>
                       )}
                     </figure>
                   </li>
