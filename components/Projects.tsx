@@ -62,7 +62,9 @@ export function Projects() {
                   ))}
                   <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
                     <dt className="label pt-1">Stack</dt>
-                    <dd className="font-mono text-sm text-muted">{project.stack.join(" · ")}</dd>
+                    <dd className="font-mono text-sm text-muted">
+                      <Text value={project.stack.join(" · ")} />
+                    </dd>
                   </div>
                 </dl>
 

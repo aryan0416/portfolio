@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -27,11 +27,27 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const title = `${site.name} — ML systems & products`;
+const description = `${site.role}. ${site.tagline}`;
+
 export const metadata: Metadata = {
-  title: `${site.name} — ML systems & products`,
-  description: `${site.name}: ${site.role}. ${site.tagline}`,
+  title,
+  description,
   authors: [{ name: site.name }],
   creator: site.name,
+  // TODO: add `metadataBase: new URL("https://your-domain")` once the site has its live URL.
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    locale: "en_IN",
+    siteName: site.name,
+  },
+  twitter: { card: "summary", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f1efeb",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,11 +6,10 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-column items-center justify-between gap-6 px-gutter py-4">
         <a
           href="#top"
-          aria-label={`${site.name}, back to top`}
           className="whitespace-nowrap font-serif text-xl leading-none hover:text-accent"
         >
           <span className="sm:hidden" aria-hidden="true">AD</span>
-          <span className="hidden sm:inline">{site.name}</span>
+          <span className="sr-only sm:not-sr-only">{site.name}</span>
         </a>
         <nav aria-label="Primary">
           <ul className="flex gap-4 font-mono text-label uppercase sm:gap-6">

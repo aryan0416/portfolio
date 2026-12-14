@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/Reveal";
 
 type SectionProps = {
   id: string;
@@ -14,15 +15,15 @@ export function Section({ id, index, title, children }: SectionProps) {
 
   return (
     <section id={id} aria-labelledby={headingId} className="border-t border-rule py-section">
-      <p className="label mb-3" aria-hidden="true">
-        {number} —
-      </p>
-      <h2 id={headingId} className="font-serif text-heading">
-        {title}
-      </h2>
-      <div className="mt-10">
-        {children ?? <p className="label normal-case tracking-normal">In progress.</p>}
-      </div>
+      <Reveal>
+        <p className="label mb-3" aria-hidden="true">
+          {number} —
+        </p>
+        <h2 id={headingId} className="font-serif text-heading">
+          {title}
+        </h2>
+        <div className="mt-10">{children}</div>
+      </Reveal>
     </section>
   );
 }
