@@ -71,13 +71,6 @@ export const site = {
   builtYear: "2026",
 } as const;
 
-/** Headline achievement shown at the top of the hero. */
-export const headline = {
-  label: "Winner, IBM National Hackathon",
-  project: "RoadSafe AI",
-  href: "#roadsafe-ai",
-};
-
 export const socials: Link[] = [
   { label: "GitHub", href: "https://github.com/aryan0416" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aryan-dahiya/" },
