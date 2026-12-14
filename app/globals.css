@@ -112,7 +112,7 @@
     }
   }
 
-  /* Small-caps style mono label: "01 — Selected Projects" */
+  /* Small-caps style mono label, e.g. section numbers and captions */
   .label {
     @apply font-mono text-label font-medium uppercase text-muted;
   }

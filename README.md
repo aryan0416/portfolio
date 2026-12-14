@@ -1,4 +1,4 @@
-# Aryan Dahiya — Portfolio
+# Aryan Dahiya's portfolio
 
 Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh University who builds ML systems and ships products. Minimal, editorial layout: selected projects as short case studies with diagrams, research, competitive programming, leadership and a timeline.
 
@@ -12,7 +12,7 @@ Personal portfolio of Aryan Dahiya, a CS (AI/ML) undergraduate at Chandigarh Uni
 - Fonts via `next/font`: Fraunces, Inter, IBM Plex Mono
 - Static export (`out/`), deployed on Netlify (`netlify.toml`)
 
-Lighthouse (local production build): Performance 92–96, Accessibility 100, Best Practices 100, SEO 100.
+Lighthouse (local production build): Performance 92 to 96, Accessibility 100, Best Practices 100, SEO 100.
 
 ## Run locally
 

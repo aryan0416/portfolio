@@ -40,7 +40,7 @@ export function FlowDiagram({ figure, caption, steps }: FlowDiagramProps) {
         ))}
       </ol>
       <figcaption className="label mt-3 tracking-normal normal-case">
-        Fig. {figure} — {caption}
+        Fig. {figure}: {caption}
       </figcaption>
     </figure>
   );

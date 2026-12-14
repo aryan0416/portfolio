@@ -73,7 +73,7 @@ export function Projects() {
                     <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
                       <dt className="label pt-1">Stack</dt>
                       <dd className="font-mono text-sm text-muted">
-                        <Text value={project.stack.join(" · ")} />
+                        <Text value={project.stack.join(", ")} />
                       </dd>
                     </div>
                   </dl>
@@ -122,7 +122,7 @@ export function Projects() {
                       <Text value={item.note} />
                     </p>
                   )}
-                  <p className="mt-2 font-mono text-xs text-muted">{item.stack.join(" · ")}</p>
+                  <p className="mt-2 font-mono text-xs text-muted">{item.stack.join(", ")}</p>
                 </Reveal>
               </li>
             );

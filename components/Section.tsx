@@ -24,7 +24,7 @@ export function Section({ id, index, title, tone, children }: SectionProps) {
       <div className="py-section lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
         <div aria-hidden="true" className="mb-3 lg:mb-0">
           <Reveal className="lg:sticky lg:top-28">
-            <p className="label">{number} —</p>
+            <p className="label">{number}</p>
             <p className="label mt-2 hidden tracking-normal normal-case lg:block">{title}</p>
           </Reveal>
         </div>

@@ -1,5 +1,5 @@
 /**
- * Site content — the single source of truth.
+ * Site content: the single source of truth.
  * Edit this file to update the site; components only read from it.
  *
  * Any value that starts with "TODO:" is a placeholder to fill before launch.
@@ -55,7 +55,7 @@ export const isTodo = (value: string) => value.trim().startsWith("TODO");
 
 export const site = {
   name: "Aryan Dahiya",
-  role: "CS (AI/ML) undergrad · builds ML systems and ships products",
+  role: "CS (AI/ML) undergrad who builds ML systems and ships products",
   location: "Sonipat, Haryana, India",
   university: "Chandigarh University",
   degree: "B.E. Computer Science & Engineering (AI & ML)",
@@ -63,7 +63,7 @@ export const site = {
   cgpa: "9.13",
   graduation: "TODO: expected graduation",
   tagline:
-    "I build ML systems that are honest about what they don't know — and products people actually use.",
+    "I build ML systems that are honest about what they don't know, and products people actually use.",
   email: "aryandahiya0416@gmail.com",
   resume: "TODO: resume PDF (put it in /public and use the path, e.g. /resume.pdf)",
   photo: "TODO: photo (optional)",
@@ -87,7 +87,7 @@ export const featuredProjects: FeaturedProject[] = [
   {
     slug: "roadsafe-ai",
     title: "RoadSafe AI",
-    context: "IBM National Hackathon — Winner",
+    context: "Winner, IBM National Hackathon",
     problem: "TODO: problem",
     built: "TODO: what I built",
     decision: "TODO: key technical decision",
@@ -142,7 +142,7 @@ export const featuredProjects: FeaturedProject[] = [
         "Ingestion (Parquet)",
         "Cleaning",
         "Fact table",
-        "Cohort · RFM · Delivery",
+        "Cohort, RFM, delivery",
         "MLlib",
         "Reports",
       ],
@@ -177,7 +177,7 @@ export const featuredProjects: FeaturedProject[] = [
         "OCR",
         "PII redaction",
         "Offline translation",
-        "Summary · Q&A · Quiz",
+        "Summary, Q&A, quiz",
         "Text-to-speech",
       ],
     },
@@ -213,7 +213,7 @@ export const moreWork: MoreWorkItem[] = [
   {
     title: "EduDigest AI",
     summary:
-      "YouTube lecture → transcript → core-concept summary, key terms and a 3-question quiz. Chunks transcripts longer than an hour to fit LLM context limits; strict output format via prompt design.",
+      "Turns a YouTube lecture into a study guide: a core-concept summary, key terms and a 3-question quiz built from the transcript. Chunks transcripts longer than an hour to fit LLM context limits; strict output format via prompt design.",
     stack: ["Python", "Streamlit", "youtube-transcript-api", "Groq (Llama 3)"],
     links: [
       { label: "GitHub", href: "https://github.com/aryan0416/edu-digest-ai" },
@@ -230,7 +230,7 @@ export const moreWork: MoreWorkItem[] = [
   {
     title: "Accessibility Compliance Index (ACI)",
     summary:
-      "A weighted score of how accessible Indian university websites are, built on WCAG 2.1 (POUR principles). Scanned ~17 university homepages with axe DevTools; pilot on 4–5 sites, then ~20 universities. Won the Aspire Institute Seed Fund (Round 2, 2026), a $500 research grant. Mentor: Dr. Ranjan Walia (AIT-CSE, Chandigarh University).",
+      "A weighted score of how accessible Indian university websites are, built on WCAG 2.1 (POUR principles). Scanned ~17 university homepages with axe DevTools; pilot on 4 to 5 sites, then ~20 universities. Won the Aspire Institute Seed Fund (Round 2, 2026), a $500 research grant. Mentor: Dr. Ranjan Walia (AIT-CSE, Chandigarh University).",
     stack: ["WCAG 2.1", "axe DevTools"],
     links: [],
     note: "TODO: results / findings",
@@ -251,7 +251,7 @@ export const publications: Publication[] = [
   {
     title: "Predictive Burnout Detection Using Heart Rate Variability and Machine Learning Models",
     venue: "IEEE IC2E3-2026, NIT Uttarakhand",
-    status: "Published · oral presentation",
+    status: "Published, oral presentation",
     contribution: "TODO: one-line contribution",
     link: "TODO: paper link",
   },
@@ -266,7 +266,7 @@ export const publications: Publication[] = [
   {
     title: "Quantum Computing and XAI: Accelerating Interpretable AI Systems",
     venue: "Book chapter (Ch. 09, EXAI edited book), with Dr. Raghav Mehra",
-    status: "Revision submitted · Dec 2026",
+    status: "Revision submitted, Dec 2026",
     contribution: "TODO: one-line contribution",
     link: "TODO: link",
   },
@@ -288,7 +288,7 @@ export const competitiveProgramming = {
   profiles: [
     {
       platform: "LeetCode",
-      detail: "Knight · rating 1865 · 500+ problems solved",
+      detail: "Knight, rating 1865, 500+ problems solved",
       href: "https://leetcode.com/u/aryan_dahiya_0416",
     },
     {
@@ -327,8 +327,8 @@ export const leadership: { role: string; detail: string; note?: string }[] = [
 
 export const certifications = [
   "Microsoft AZ-900 (Azure Fundamentals)",
-  "IBM National Hackathon — Winner",
-  "Aspire Institute Seed Fund — Round 2 grantee",
+  "Winner, IBM National Hackathon",
+  "Aspire Institute Seed Fund, Round 2 grantee",
 ];
 
 /* ------------------------------------------------------------------ */

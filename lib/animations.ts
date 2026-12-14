@@ -17,7 +17,7 @@ const EASE = "power3.out";
  *   data-rule           1px rule that draws left to right
  *   data-diagram        flow diagram: boxes pop in, arrows draw
  *   data-timeline-line  vertical line scrubbed to scroll
- *   data-hero / -name / -tagline / -aside   pinned hero with scrubbed parallax
+ *   data-hero / data-hero-name   pinned hero; the name lifts and shrinks with scroll
  *   data-marquee-row    toolkit rows that slide with scroll (data-direction="-1" reverses)
  *
  * Everything runs only when the visitor has not asked for reduced motion;
@@ -140,9 +140,7 @@ export function initAnimations() {
         "[data-hero-name]",
         { yPercent: -18, scale: 0.94, transformOrigin: "0% 100%", ease: "none" },
         0,
-      )
-      .to("[data-hero-tagline]", { y: -24, autoAlpha: 0.35, ease: "none" }, 0)
-      .to("[data-hero-aside]", { y: -24, autoAlpha: 0.25, ease: "none" }, 0);
+      );
   });
 
   // Fonts change line breaks and heights; re-measure once they're in.

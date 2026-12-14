@@ -13,7 +13,18 @@ const rgb = Object.fromEntries(
   ]),
 ) as Record<Tone, Record<keyof Palette, number[]>>;
 
-const keys = Object.keys(tones.paper) as (keyof Palette)[];
+// WCAG relative luminance and contrast ratio.
+const luminance = (c: number[]) => {
+  const [r, g, b] = c.map((v) => {
+    const x = v / 255;
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: number[], b: number[]) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
 
 // Smoothstep easing so blends start and finish softly.
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -59,12 +70,24 @@ export function ScrollTone() {
         break;
       }
 
-      for (const k of keys) {
-        const a = rgb[from][k];
-        const b = rgb[to][k];
-        const mixed = a.map((v, j) => Math.round(v + (b[j] - v) * t));
-        root.style.setProperty(`--color-${k}`, `rgb(${mixed.join(" ")})`);
+      // Surfaces (background, rules, accent) blend smoothly with the scroll.
+      const mix = (k: keyof Palette) =>
+        rgb[from][k].map((v, j) => Math.round(v + (rgb[to][k][j] - v) * t));
+      const paper = mix("paper");
+      for (const k of ["paper", "rule", "accent"] as const) {
+        root.style.setProperty(
+          `--color-${k}`,
+          `rgb(${(k === "paper" ? paper : mix(k)).join(" ")})`,
+        );
       }
+
+      // Text never fades through the background colour: it uses whichever tone's
+      // text colours read better on the current background, and secondary text
+      // falls back to the main text colour while the background is mid-grey.
+      const text = contrast(rgb[from].ink, paper) >= contrast(rgb[to].ink, paper) ? from : to;
+      const muted = contrast(rgb[text].muted, paper) >= 4.5 ? rgb[text].muted : rgb[text].ink;
+      root.style.setProperty("--color-ink", `rgb(${rgb[text].ink.join(" ")})`);
+      root.style.setProperty("--color-muted", `rgb(${muted.join(" ")})`);
       root.dataset.tone = t > 0.5 ? to : from;
     };
 

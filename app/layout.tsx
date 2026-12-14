@@ -30,7 +30,7 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — ML systems & products`;
+const title = `${site.name} | ML systems and products`;
 const description = `${site.role}. ${site.tagline}`;
 
 export const metadata: Metadata = {

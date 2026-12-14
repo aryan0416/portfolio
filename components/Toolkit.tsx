@@ -14,7 +14,7 @@ export function Toolkit() {
           aria-hidden="true"
           data-marquee-row=""
           data-direction={r === 0 ? 1 : -1}
-          className={`flex w-max gap-10 whitespace-nowrap font-serif text-4xl text-ink/80 sm:text-6xl ${
+          className={`flex w-max gap-16 whitespace-nowrap font-serif text-4xl text-ink/80 sm:text-6xl ${
             r === 1 ? "mt-4 -translate-x-[30%] italic text-muted" : ""
           }`}
         >
@@ -22,7 +22,6 @@ export function Toolkit() {
           {[...row, ...row, ...row].map((item, i) => (
             <span key={i} className="flex items-center gap-10">
               {item}
-              <span className="text-accent">·</span>
             </span>
           ))}
         </div>

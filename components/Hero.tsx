@@ -13,10 +13,9 @@ export function Hero() {
   const facts = [
     site.degree,
     site.university,
-    site.year,
-    `CGPA ${site.cgpa}`,
+    `${site.year}, CGPA ${site.cgpa}`,
     isTodo(site.graduation) ? null : `Class of ${site.graduation}`,
-  ].filter(Boolean);
+  ].filter((fact): fact is string => Boolean(fact));
 
   return (
     <section
@@ -26,8 +25,9 @@ export function Hero() {
       data-hero=""
       className="pb-section pt-20 sm:pt-28 lg:pt-36"
     >
-      <p className="label hero-rise mb-6" style={delay(0)}>
-        {site.location} · {site.university}
+      <p className="label hero-rise mb-6 flex flex-wrap gap-x-8 gap-y-1" style={delay(0)}>
+        <span>{site.location}</span>
+        <span>{site.university}</span>
       </p>
 
       {/* Letters rise out of a mask one after another (CSS, so it runs before any JS loads). */}
@@ -59,7 +59,6 @@ export function Hero() {
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-20">
         <p
-          data-hero-tagline=""
           className="hero-rise max-w-[30ch] font-serif text-2xl leading-snug italic sm:text-4xl"
           style={delay(420)}
         >
@@ -67,11 +66,14 @@ export function Hero() {
         </p>
 
         <div
-          data-hero-aside=""
           className="hero-rise border-t border-rule pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0"
           style={delay(520)}
         >
-          <p className="text-muted">{facts.join(" · ")}</p>
+          <ul className="space-y-1 text-ink">
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm" aria-label="Links">
             {heroLinks
               .filter((l) => !isTodo(l.href))

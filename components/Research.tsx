@@ -20,7 +20,7 @@ export function Research() {
                 {pub.title}
               </h3>
               <p className="mt-1 font-mono text-sm text-muted">
-                {pub.venue} · <Text value={pub.status} />
+                {pub.venue}, <Text value={pub.status} />
               </p>
               <p className="mt-3">
                 <Text value={pub.contribution} />
