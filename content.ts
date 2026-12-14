@@ -22,8 +22,8 @@ export type FeaturedProject = {
   outcome: string;
   stack: string[];
   links: Link[];
-  /** Short description of the diagram to draw for this project (Step 3). */
-  diagram: string;
+  /** Pipeline diagram: ordered boxes, drawn left-to-right. Empty = no figure yet. */
+  diagram: { caption: string; steps: string[] };
 };
 
 export type MoreWorkItem = {
@@ -94,7 +94,7 @@ export const featuredProjects: FeaturedProject[] = [
     outcome: "Won the IBM National Hackathon. TODO: other metrics",
     stack: ["TODO: stack"],
     links: [{ label: "GitHub", href: "TODO: link" }],
-    diagram: "TODO: system diagram",
+    diagram: { caption: "TODO: system diagram", steps: [] },
   },
   {
     slug: "reefcatch-cp",
@@ -110,7 +110,10 @@ export const featuredProjects: FeaturedProject[] = [
     outcome: "TODO: coverage %, average set size, accuracy",
     stack: ["Python", "PyTorch (TODO: confirm)", "Conformal prediction"],
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/reefcatch-cp_project" }],
-    diagram: "Image → classifier → calibration set → conformal threshold → prediction set",
+    diagram: {
+      caption: "From a single label to a calibrated prediction set",
+      steps: ["On-deck image", "Species classifier", "Calibration set", "Conformal threshold", "Prediction set"],
+    },
   },
   {
     slug: "olist-pyspark",
@@ -125,8 +128,10 @@ export const featuredProjects: FeaturedProject[] = [
     outcome: "TODO: repeat-purchase rate, late-delivery %, model AUC (from `python run_pipeline.py`)",
     stack: ["PySpark", "Spark MLlib", "Parquet", "pandas", "matplotlib", "Databricks"],
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/ecommerce-spark-insights" }],
-    diagram:
-      "CSV → ingestion → cleaning → fact table → cohort / RFM / delivery → MLlib → reports",
+    diagram: {
+      caption: "PySpark pipeline, raw CSVs to reports",
+      steps: ["CSV", "Ingestion (Parquet)", "Cleaning", "Fact table", "Cohort · RFM · Delivery", "MLlib", "Reports"],
+    },
   },
   {
     slug: "doculinguaai",
@@ -150,8 +155,10 @@ export const featuredProjects: FeaturedProject[] = [
       "Tailwind",
     ],
     links: [{ label: "GitHub", href: "https://github.com/aryan0416/doculinguaai" }],
-    diagram:
-      "Upload → OCR → PII redaction → offline translation → LLM summary / Q&A / quiz → TTS",
+    diagram: {
+      caption: "Local-first flow: OCR, PII redaction and translation run on the server",
+      steps: ["Upload", "OCR", "PII redaction", "Offline translation", "Summary · Q&A · Quiz", "Text-to-speech"],
+    },
   },
 ];
 
