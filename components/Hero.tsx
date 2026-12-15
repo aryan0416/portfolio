@@ -121,12 +121,12 @@ function HeroPortrait() {
   return (
     <div
       data-hero-portrait=""
-      className="relative mx-auto mt-10 w-[min(78vw,22rem)] lg:absolute lg:right-0 lg:bottom-16 lg:mt-0 lg:w-(--portrait-w)"
+      className="relative mx-auto mt-10 w-[min(78vw,22rem)] lg:absolute lg:top-6 lg:-right-4 lg:mt-0 xl:-right-10 lg:w-(--portrait-w)"
     >
       <div
         aria-hidden="true"
         style={delay(500)}
-        className="dot-field hero-fade absolute -inset-x-[60vw] bottom-0 h-[75%] lg:-bottom-16"
+        className="dot-field hero-fade absolute -inset-x-[60vw] top-[25%] -bottom-[20%]"
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-optimised asset */}
       <img

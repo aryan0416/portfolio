@@ -146,7 +146,7 @@
     background-size: 13px 13px;
     background-position: center bottom;
     mask-image: radial-gradient(
-      ellipse 34% 100% at 50% 100%,
+      ellipse 34% 50% at 50% 60%,
       #000 0%,
       rgb(0 0 0 / 0.5) 45%,
       transparent 100%
