@@ -17,5 +17,5 @@ export const tones: Record<Tone, Palette> = {
   sage: { ...light, paper: "#e6ebe2", rule: "#c9d1c3", accent: "#35552f" }, // moss
   plum: { ...light, paper: "#ece6ea", rule: "#d4c9d0", accent: "#5b3a5e" }, // plum
   mist: { ...light, paper: "#e4e9ee", rule: "#c8d0d8", accent: "#1f3a5f" }, // ink-blue
-  ink: { paper: "#161616", ink: "#f1efeb", muted: "#a9a49c", rule: "#3a3834", accent: "#e8a66e" }, // amber on dark
+  ink: { paper: "#0d0d0d", ink: "#f1efeb", muted: "#a9a49c", rule: "#3a3834", accent: "#e8a66e" }, // amber on dark
 };
